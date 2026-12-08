@@ -4,7 +4,7 @@ Contributors: Toro_Unit
 Donate link: https://www.paypal.me/torounit  
 Tags: slug, permalink, ai  
 Requires at least: 7.0  
-Tested up to: 7.1  
+Tested up to: 7.2  
 Stable tag: 0.6.0  
 Requires PHP: 8.2  
 License: GPLv2 or later  
@@ -49,6 +49,7 @@ Not automatically. Auto-generation on publish runs only when the slug field is e
 ### Unreleased
 
 * Update dependencies.
+* Bump "Tested up to" to WordPress 7.2.
 
 ### 0.6.0
 
