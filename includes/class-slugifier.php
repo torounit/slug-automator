@@ -78,7 +78,7 @@ class Slugifier {
 	 */
 	protected function user_prompt( string $title, ?string $avoid = null ): string {
 		$input = array( 'title' => $title );
-		if ( null !== $avoid && '' !== $avoid ) {
+		if ( ! empty( $avoid ) ) {
 			$input['avoid'] = $avoid;
 		}
 
