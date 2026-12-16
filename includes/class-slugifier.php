@@ -28,7 +28,7 @@ class Slugifier {
 	 */
 	public function generate( string $title, ?string $avoid = null ): ?string {
 		$avoid_sanitized = null;
-		if ( null !== $avoid && '' !== $avoid ) {
+		if ( ! empty( $avoid ) ) {
 			$candidate = sanitize_title( $avoid );
 			if ( '' !== $candidate ) {
 				$avoid_sanitized = $candidate;
