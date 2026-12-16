@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Unit tests for the Plugin class.
  *
@@ -17,14 +16,25 @@ use Slug_Automator\Plugin;
  */
 class Plugin_Test extends \WP_UnitTestCase {
 
+	/**
+	 * Plugin instance.
+	 *
+	 * @var Plugin
+	 */
 	private Plugin $plugin;
 
+	/**
+	 * Sets up the test.
+	 */
 	public function set_up(): void {
 		parent::set_up();
 		delete_option( 'connectors_ai_openai_api_key' );
 		$this->plugin = new Plugin();
 	}
 
+	/**
+	 * Tears down the test.
+	 */
 	public function tear_down(): void {
 		delete_option( 'connectors_ai_openai_api_key' );
 		parent::tear_down();
