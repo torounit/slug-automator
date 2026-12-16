@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Integration tests for the Auto_Slug class.
  *
@@ -19,17 +18,27 @@ use Slug_Automator\Slugifier;
 class Auto_Slug_Test extends \WP_UnitTestCase {
 
 	/**
+	 * Mocked Slugifier.
+	 *
 	 * @var Slugifier&\PHPUnit\Framework\MockObject\MockObject
 	 */
 	private Slugifier $slugifier;
 
+	/**
+	 * Auto_Slug instance.
+	 *
+	 * @var Auto_Slug
+	 */
 	private Auto_Slug $auto_slug;
 
+	/**
+	 * Sets up the test.
+	 */
 	public function set_up(): void {
 		parent::set_up();
 
 		$this->slugifier = $this->getMockBuilder( Slugifier::class )
-			->onlyMethods( [ 'generate' ] )
+			->onlyMethods( array( 'generate' ) )
 			->getMock();
 
 		$this->auto_slug = new Auto_Slug( $this->slugifier );
@@ -43,11 +52,11 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->method( 'generate' )->willReturn( 'my-post' );
 
 		$post_id = $this->factory()->post->create(
-			[
+			array(
 				'post_title'  => 'any title',
 				'post_status' => 'publish',
 				'post_name'   => '',
-			]
+			)
 		);
 
 		$this->assertSame( 'my-post', get_post( $post_id )->post_name );
@@ -60,11 +69,11 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->expects( $this->never() )->method( 'generate' );
 
 		$post_id = $this->factory()->post->create(
-			[
+			array(
 				'post_title'  => 'any title',
 				'post_status' => 'publish',
 				'post_name'   => 'existing-slug',
-			]
+			)
 		);
 
 		$this->assertSame( 'existing-slug', get_post( $post_id )->post_name );
@@ -77,10 +86,10 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->expects( $this->never() )->method( 'generate' );
 
 		$post_id = $this->factory()->post->create(
-			[
+			array(
 				'post_title'  => 'any title',
 				'post_status' => 'draft',
-			]
+			)
 		);
 
 		$this->assertSame( '', get_post( $post_id )->post_name );
