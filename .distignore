@@ -16,13 +16,15 @@
 .gitignore
 .phpunit.result.cache
 .prettierrc.js
+.prettierignore
 .wp-env.json
 .wp-env.test.json
 AGENTS.md
 CLAUDE.md
 composer.json
 composer.lock
-package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
 package.json
 phpcs.xml.dist
 phpunit.xml.dist

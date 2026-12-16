@@ -15,6 +15,7 @@
 		"url": "https://github.com/torounit/slug-automator.git"
 	},
 	"bugs": "https://github.com/torounit/slug-automator/issues",
+	"packageManager": "pnpm@12.29.0",
 	"dependencies": {
 		"@wordpress/abilities": "^0.24.0",
 		"@wordpress/api-fetch": "^8.0.0",
@@ -63,7 +64,7 @@
 		"*.{js,ts,json,yaml,yml}": "wp-scripts format",
 		"*.{js,ts}": [
 			"wp-scripts lint-js",
-			"npm run lint:type"
+			"pnpm run lint:type"
 		],
 		"*.{css,scss}": "wp-scripts lint-style",
 		"package.json": "wp-scripts lint-pkg-json"
