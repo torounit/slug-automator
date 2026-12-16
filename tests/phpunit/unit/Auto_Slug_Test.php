@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Unit tests for the Auto_Slug class.
  *
@@ -19,17 +18,27 @@ use Slug_Automator\Slugifier;
 class Auto_Slug_Test extends \WP_UnitTestCase {
 
 	/**
+	 * Mocked Slugifier.
+	 *
 	 * @var Slugifier&\PHPUnit\Framework\MockObject\MockObject
 	 */
 	private Slugifier $slugifier;
 
+	/**
+	 * Auto_Slug instance.
+	 *
+	 * @var Auto_Slug
+	 */
 	private Auto_Slug $auto_slug;
 
+	/**
+	 * Sets up the test.
+	 */
 	public function set_up(): void {
 		parent::set_up();
 
 		$this->slugifier = $this->getMockBuilder( Slugifier::class )
-			->onlyMethods( [ 'generate' ] )
+			->onlyMethods( array( 'generate' ) )
 			->getMock();
 
 		$this->auto_slug = new Auto_Slug( $this->slugifier );
@@ -44,8 +53,12 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->method( 'generate' )->willReturn( 'my-post' );
 
 		$result = $this->auto_slug->on_publish(
-			[ 'post_status' => 'publish', 'post_name' => 'any-title', 'post_title' => 'any title' ],
-			[ 'post_name' => '' ]
+			array(
+				'post_status' => 'publish',
+				'post_name'   => 'any-title',
+				'post_title'  => 'any title',
+			),
+			array( 'post_name' => '' )
 		);
 
 		$this->assertSame( 'my-post', $result['post_name'] );
@@ -58,8 +71,12 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->expects( $this->never() )->method( 'generate' );
 
 		$result = $this->auto_slug->on_publish(
-			[ 'post_status' => 'publish', 'post_name' => 'existing-slug', 'post_title' => 'any title' ],
-			[ 'post_name' => 'existing-slug' ]
+			array(
+				'post_status' => 'publish',
+				'post_name'   => 'existing-slug',
+				'post_title'  => 'any title',
+			),
+			array( 'post_name' => 'existing-slug' )
 		);
 
 		$this->assertSame( 'existing-slug', $result['post_name'] );
@@ -72,8 +89,12 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->expects( $this->never() )->method( 'generate' );
 
 		$result = $this->auto_slug->on_publish(
-			[ 'post_status' => 'draft', 'post_name' => '', 'post_title' => 'any title' ],
-			[ 'post_name' => '' ]
+			array(
+				'post_status' => 'draft',
+				'post_name'   => '',
+				'post_title'  => 'any title',
+			),
+			array( 'post_name' => '' )
 		);
 
 		$this->assertSame( '', $result['post_name'] );
@@ -86,8 +107,12 @@ class Auto_Slug_Test extends \WP_UnitTestCase {
 		$this->slugifier->method( 'generate' )->willReturn( null );
 
 		$result = $this->auto_slug->on_publish(
-			[ 'post_status' => 'publish', 'post_name' => 'any-title', 'post_title' => 'any title' ],
-			[ 'post_name' => '' ]
+			array(
+				'post_status' => 'publish',
+				'post_name'   => 'any-title',
+				'post_title'  => 'any title',
+			),
+			array( 'post_name' => '' )
 		);
 
 		$this->assertSame( 'any-title', $result['post_name'] );

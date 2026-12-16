@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Unit tests for the Slugifier class.
  *
@@ -18,15 +17,20 @@ use Slug_Automator\Slugifier;
 class Slugifier_Test extends \WP_UnitTestCase {
 
 	/**
+	 * Mocked Slugifier.
+	 *
 	 * @var Slugifier&\PHPUnit\Framework\MockObject\MockObject
 	 */
 	private Slugifier $slugifier;
 
+	/**
+	 * Sets up the test.
+	 */
 	public function set_up(): void {
 		parent::set_up();
 
 		$this->slugifier = $this->getMockBuilder( Slugifier::class )
-			->onlyMethods( [ 'translate_with_wp_ai' ] )
+			->onlyMethods( array( 'translate_with_wp_ai' ) )
 			->getMock();
 	}
 
@@ -61,7 +65,7 @@ class Slugifier_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * generate() passes sanitize_title($avoid) to translate_with_wp_ai when avoid contains special chars.
+	 * Test that generate() passes sanitize_title($avoid) to translate_with_wp_ai when avoid contains special chars.
 	 */
 	public function test_generate_passes_sanitized_avoid_to_translator(): void {
 		$this->slugifier
@@ -74,7 +78,7 @@ class Slugifier_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * generate() passes null to translate_with_wp_ai when avoid is an empty string.
+	 * Test that generate() passes null to translate_with_wp_ai when avoid is an empty string.
 	 */
 	public function test_generate_passes_null_to_translator_when_avoid_is_empty(): void {
 		$this->slugifier
@@ -87,14 +91,14 @@ class Slugifier_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * response_schema() returns a strict object schema accepted by strict structured outputs.
+	 * Test that response_schema() returns a strict object schema accepted by strict structured outputs.
 	 */
 	public function test_response_schema_is_strict_object(): void {
 		$method = new \ReflectionMethod( Slugifier::class, 'response_schema' );
 		$schema = $method->invoke( new Slugifier() );
 
 		$this->assertSame( 'object', $schema['type'] );
-		$this->assertSame( [ 'result' ], $schema['required'] );
+		$this->assertSame( array( 'result' ), $schema['required'] );
 		$this->assertFalse( $schema['additionalProperties'] );
 		$this->assertSame( 'string', $schema['properties']['result']['type'] );
 	}

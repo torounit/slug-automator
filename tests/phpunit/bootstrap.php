@@ -1,10 +1,12 @@
 <?php
 /**
  * PHPUnit bootstrap file
+ *
+ * @package Slug_Automator\Tests
  */
 
 // Require composer dependencies.
-require_once dirname( __DIR__ , 2) . '/vendor/autoload.php';
+require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
 $_tests_dir = getenv( 'WP_TESTS_DIR' );
 
@@ -47,11 +49,12 @@ tests_add_filter(
 	'muplugins_loaded',
 	function (): void {
 		// Load the AI provider plugins so the AI tests can call real models when an API key is configured.
-		foreach ( glob( WP_PLUGIN_DIR . '/ai-provider-for-*/plugin.php' ) ?: [] as $provider_plugin ) {
+		$provider_plugins = glob( WP_PLUGIN_DIR . '/ai-provider-for-*/plugin.php' );
+		foreach ( $provider_plugins ? $provider_plugins : array() as $provider_plugin ) {
 			require $provider_plugin;
 		}
 
-		require dirname(__DIR__, 2) . '/slug-automator.php';
+		require dirname( __DIR__, 2 ) . '/slug-automator.php';
 	}
 );
 

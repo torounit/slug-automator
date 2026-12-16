@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Unit tests for the Generate_Slug_Ability class.
  *
@@ -19,12 +18,22 @@ use Slug_Automator\Slugifier;
 class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 
 	/**
+	 * Mocked Slugifier.
+	 *
 	 * @var Slugifier&\PHPUnit\Framework\MockObject\MockObject
 	 */
 	private Slugifier $slugifier;
 
+	/**
+	 * Ability instance.
+	 *
+	 * @var Generate_Slug_Ability
+	 */
 	private Generate_Slug_Ability $ability;
 
+	/**
+	 * Sets up the test.
+	 */
 	public function set_up(): void {
 		parent::set_up();
 
@@ -38,7 +47,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	// --- execute() ---
 
 	/**
-	 * execute() returns slug array when Slugifier succeeds.
+	 * Test that execute() returns slug array when Slugifier succeeds.
 	 */
 	public function test_execute_returns_slug_on_success(): void {
 		$this->slugifier->method( 'generate' )->willReturn( 'my-post' );
@@ -49,7 +58,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * execute() passes title to Slugifier::generate().
+	 * Test that execute() passes title to Slugifier::generate().
 	 */
 	public function test_execute_passes_title_to_slugifier(): void {
 		$this->slugifier
@@ -62,7 +71,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * execute() passes avoid to Slugifier::generate() when provided.
+	 * Test that execute() passes avoid to Slugifier::generate() when provided.
 	 */
 	public function test_execute_passes_avoid_to_slugifier(): void {
 		$this->slugifier
@@ -71,11 +80,16 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 			->with( 'Hello World', 'old-slug' )
 			->willReturn( 'hello-world-2' );
 
-		$this->ability->execute_callback( array( 'title' => 'Hello World', 'avoid' => 'old-slug' ) );
+		$this->ability->execute_callback(
+			array(
+				'title' => 'Hello World',
+				'avoid' => 'old-slug',
+			)
+		);
 	}
 
 	/**
-	 * execute() returns WP_Error when Slugifier returns null.
+	 * Test that execute() returns WP_Error when Slugifier returns null.
 	 */
 	public function test_execute_returns_wp_error_when_generate_returns_null(): void {
 		$this->slugifier->method( 'generate' )->willReturn( null );
@@ -89,7 +103,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	// --- permission_callback() — invalid context ---
 
 	/**
-	 * permission_callback() returns WP_Error when context is missing.
+	 * Test that permission_callback() returns WP_Error when context is missing.
 	 */
 	public function test_check_permission_returns_wp_error_when_context_missing(): void {
 		$user_id = self::factory()->user->create( array( 'role' => 'editor' ) );
@@ -102,7 +116,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * permission_callback() returns WP_Error when context is missing type.
+	 * Test that permission_callback() returns WP_Error when context is missing type.
 	 */
 	public function test_check_permission_returns_wp_error_when_context_type_missing(): void {
 		$user_id = self::factory()->user->create( array( 'role' => 'editor' ) );
@@ -120,7 +134,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * permission_callback() returns WP_Error when context is missing id.
+	 * Test that permission_callback() returns WP_Error when context is missing id.
 	 */
 	public function test_check_permission_returns_wp_error_when_context_id_missing(): void {
 		$user_id = self::factory()->user->create( array( 'role' => 'editor' ) );
@@ -138,7 +152,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * permission_callback() returns WP_Error for unsupported context type.
+	 * Test that permission_callback() returns WP_Error for unsupported context type.
 	 */
 	public function test_check_permission_returns_wp_error_for_unsupported_context_type(): void {
 		$user_id = self::factory()->user->create( array( 'role' => 'editor' ) );
@@ -161,7 +175,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	// --- permission_callback() — post context ---
 
 	/**
-	 * permission_callback() returns true when user can edit the given post.
+	 * Test that permission_callback() returns true when user can edit the given post.
 	 */
 	public function test_check_permission_with_post_id_returns_true_for_owner(): void {
 		$user_id = self::factory()->user->create( array( 'role' => 'author' ) );
@@ -183,7 +197,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * permission_callback() returns WP_Error when post does not exist.
+	 * Test that permission_callback() returns WP_Error when post does not exist.
 	 */
 	public function test_check_permission_with_nonexistent_post_id_returns_wp_error(): void {
 		$user_id = self::factory()->user->create( array( 'role' => 'editor' ) );
@@ -204,7 +218,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * permission_callback() returns WP_Error when user cannot edit the post.
+	 * Test that permission_callback() returns WP_Error when user cannot edit the post.
 	 */
 	public function test_check_permission_with_post_id_returns_wp_error_for_other_user(): void {
 		$author_id = self::factory()->user->create( array( 'role' => 'author' ) );
@@ -230,7 +244,7 @@ class Generate_Slug_Ability_Test extends \WP_UnitTestCase {
 	// --- register() ---
 
 	/**
-	 * register() adds actions when Abilities API is available.
+	 * Test that register() adds actions when Abilities API is available.
 	 */
 	public function test_register_adds_hooks_when_api_available(): void {
 		$this->ability->register();

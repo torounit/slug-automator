@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Tests for the Slugifier class against real AI models.
  *
@@ -24,8 +23,16 @@ class Slugifier_Test extends \WP_UnitTestCase {
 
 	private const SLUG_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
 
+	/**
+	 * Slugifier instance.
+	 *
+	 * @var Slugifier
+	 */
 	private Slugifier $slugifier;
 
+	/**
+	 * Sets up the test.
+	 */
 	public function set_up(): void {
 		parent::set_up();
 
@@ -42,12 +49,12 @@ class Slugifier_Test extends \WP_UnitTestCase {
 	 * @return array<string, array{0: string, 1: list<string>}>
 	 */
 	public function data_titles(): array {
-		return [
-			'japanese greeting' => [ 'こんにちは', [ 'konnichiha', 'konnichiwa' ] ],
-			'japanese sentence' => [ '東京の天気', [ 'tenki' ] ],
-			'mixed scripts'     => [ 'WordPressでブログを始める', [ 'hajimeru' ] ],
-			'english title'     => [ 'Hello World', [] ],
-		];
+		return array(
+			'japanese greeting' => array( 'こんにちは', array( 'konnichiha', 'konnichiwa' ) ),
+			'japanese sentence' => array( '東京の天気', array( 'tenki' ) ),
+			'mixed scripts'     => array( 'WordPressでブログを始める', array( 'hajimeru' ) ),
+			'english title'     => array( 'Hello World', array() ),
+		);
 	}
 
 	/**
@@ -55,8 +62,8 @@ class Slugifier_Test extends \WP_UnitTestCase {
 	 *
 	 * @dataProvider data_titles
 	 *
-	 * @param string       $title     Post title.
-	 * @param list<string> $forbidden Words the slug must not contain.
+	 * @param string   $title     Post title.
+	 * @param string[] $forbidden Words the slug must not contain.
 	 */
 	public function test_generate_translates_title( string $title, array $forbidden ): void {
 		$slug = $this->slugifier->generate( $title );
