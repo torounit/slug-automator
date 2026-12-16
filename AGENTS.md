@@ -11,15 +11,13 @@ composer lint:fix         # Auto-fix with PHPCBF
 pnpm run test:php         # Run PHPUnit tests on wp-env
 ```
 
-The AI tests (`@group ai`) are skipped unless an AI provider API key is configured. To run them locally, create `.wp-env.test.override.json` (ignored by git), restart the test environment, and run `pnpm run test:php:base --group ai` to run only them:
+The AI tests (`@group ai`) are skipped unless an AI provider API key is available. To run only them locally, start the test environment with `pnpm run test:php:setup`, then pipe an Anthropic API key to `pnpm run test:php:ai`. The key is read from standard input and exported as `ANTHROPIC_API_KEY` for the PHPUnit process only, so it is not written to any file or passed as a command-line argument:
 
-```json
-{
-	"config": {
-		"ANTHROPIC_API_KEY": "sk-ant-..."
-	}
-}
+```bash
+op read "op://<vault>/<item>/credential" | pnpm run test:php:ai
 ```
+
+Any command that prints the key works in place of `op read` (1Password CLI). Do not put the key in `.wp-env.test.override.json`: wp-env writes `config` values to `wp-config.php` in plain text.
 
 ### JavaScript / TypeScript
 
